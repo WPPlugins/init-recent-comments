@@ -5,6 +5,12 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Init Recent Comments"
+msgstr ""
+
+msgid "Display recent comments with customizable templates and clean CSS. Lightweight, flexible, and built for modern WordPress sites."
+msgstr ""
+
 msgid "ago"
 msgstr ""
 
@@ -21,12 +27,6 @@ msgid "Use your own theme styling instead of the plugin’s CSS."
 msgstr ""
 
 msgid "Init Recent Comments Settings"
-msgstr ""
-
-msgid "Init Recent Comments"
-msgstr ""
-
-msgid "Display recent comments anywhere on your site using customizable templates and clean CSS. Built for performance, flexibility, and modern WordPress development."
 msgstr ""
 
 msgid "Copy"

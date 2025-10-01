@@ -4,7 +4,7 @@ Tags: comments, recent comments, widget, shortcode, template
 Requires at least: 5.5  
 Tested up to: 6.8  
 Requires PHP: 7.4  
-Stable tag: 1.0  
+Stable tag: 1.1
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -75,6 +75,13 @@ Absolutely. Copy `templates/comment-item.php` and `templates/wrapper.php` to you
 No. It uses `get_comments()` with sane defaults, no extra queries, no JavaScript.
 
 == Changelog ==
+
+= 1.1 – October 1, 2025 =  
+- Added new shortcode `[init_recent_reviews]` for displaying recent reviews  
+- Introduced prefixed shortcodes `[init_plugin_suite_recent_comments]` and `[init_plugin_suite_recent_reviews]` for better naming consistency  
+- Maintained backward compatibility: old shortcodes `[init_recent_comments]` and `[init_recent_reviews]` still work  
+- Added template override support for review wrapper (`init-recent-comments/review-wrapper.php`)  
+- Unified CSS handling and options across both comments and reviews shortcodes  
 
 = 1.0 – June 16, 2025 =  
 - Initial release  
