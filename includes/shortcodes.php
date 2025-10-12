@@ -88,7 +88,7 @@ function init_plugin_suite_recent_comments_render_static( $atts = [], $filter_ta
  * Render recent reviews (static shortcode).
  *
  * @param array  $atts       Shortcode attributes.
- * @param string $filter_tag Tên tag dùng cho hook "shortcode_atts_{$tag}" (giữ BC cho tag cũ & hỗ trợ tag mới).
+ * @param string $filter_tag Tên tag dùng cho hook "shortcode_atts_{$tag}".
  * @return string HTML output.
  */
 function init_plugin_suite_recent_comments_render_reviews( $atts = [], $filter_tag = 'init_recent_reviews' ) {
@@ -101,15 +101,8 @@ function init_plugin_suite_recent_comments_render_reviews( $atts = [], $filter_t
 
 	$paged = ( $atts['paged'] !== '' ) ? max( 1, absint( $atts['paged'] ) ) : 1;
 
-	if ( ! function_exists( 'init_plugin_suite_review_system_get_reviews_by_post_id' ) ) {
-		return '';
-	}
-
-	if ( defined( 'INIT_PLUGIN_SUITE_RS_VERSION' ) && function_exists( 'init_plugin_suite_review_system_get_reviews_by_post_id' ) ) {
-		$reviews = init_plugin_suite_review_system_get_reviews_by_post_id( 0, $paged, absint( $atts['number'] ) );
-	} else {
-		$reviews = [];
-	}
+	// Dùng helper có cache
+	$reviews = init_plugin_suite_recent_comments_get_reviews( 0, $paged, absint( $atts['number'] ) );
 
 	if ( empty( $reviews ) ) {
 		return '';
