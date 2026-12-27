@@ -1,1 +1,270 @@
-!function(e){"use strict";function t({label:e,dashicon:t,onClick:n,className:o=""}){const d=document.createElement("button");if(d.className=`button ${o}`,d.type="button",d.style.display="inline-flex",d.style.alignItems="center",d.style.gap="6px",d.style.marginRight="10px",d.style.marginBottom="10px",d.addEventListener("click",n),t){const e=document.createElement("span");e.className=`dashicons dashicons-${t}`,e.style.lineHeight="1",d.appendChild(e)}return d.appendChild(document.createTextNode(e||"Build Shortcode")),d}e.initShortcodeBuilder=function({shortcode:t,config:n}){const o=e.InitShortcodeBuilder&&e.InitShortcodeBuilder.i18n||e.InitRecentCommentsShortcodeBuilder&&e.InitRecentCommentsShortcodeBuilder.i18n||{},d=(e,t)=>o[e]||t;let c=document.getElementById("init-shortcode-modal");c&&c.remove(),c=document.createElement("div"),c.id="init-shortcode-modal",c.style="\n            position:fixed;top:0;left:0;width:100%;height:100%;\n            background:rgba(0,0,0,0.5);z-index:10000;\n            display:flex;align-items:center;justify-content:center;\n        ";const a=document.createElement("div");a.id="init-shortcode-content",a.style="\n            background:#fff;padding:20px;border-radius:4px;\n            max-width:600px;width:100%;position:relative;\n        ";const l=document.createElement("button");l.id="init-shortcode-close-top",l.type="button",l.setAttribute("aria-label",d("close","Close")),l.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-9-9m0 0L3 3m9 9 9-9m-9 9-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',l.style="\n            position:absolute;top:10px;right:10px;\n            border:none;background:none;font-size:20px;cursor:pointer;\n        ",a.appendChild(l);const i=document.createElement("h2");i.textContent=n.label,i.style.marginTop="0",a.appendChild(i);const r=document.createElement("table");r.className="form-table";const s=document.createElement("tbody"),p={},u={};for(const[e,t]of Object.entries(n.attributes)){p[e]=t.default||"",u[e]=t.default;const n=document.createElement("tr"),o=document.createElement("th"),d=document.createElement("td"),c=document.createElement("label");if(c.textContent=t.label,o.appendChild(c),"select"===t.type){const n=document.createElement("select");n.className="regular-text",n.setAttribute("data-key",e),t.options.forEach(e=>{const o=document.createElement("option");o.value=e,o.textContent=e,e===t.default&&(o.selected=!0),n.appendChild(o)}),d.appendChild(n)}else if("checkbox"===t.type){const n=document.createElement("input");n.type="checkbox",n.setAttribute("data-key",e),t.default&&(n.checked=!0),d.appendChild(n),d.append(" "+t.label)}else{const n=document.createElement("input");n.type=t.type,n.className="regular-text",n.value=t.default||"",n.setAttribute("data-key",e),d.appendChild(n)}n.appendChild(o),n.appendChild(d),s.appendChild(n)}r.appendChild(s),a.appendChild(r);const m=document.createElement("label"),h=document.createElement("strong");h.textContent=`${d("shortcode_preview","Shortcode Preview")}:`,m.appendChild(h);const y=document.createElement("textarea");y.id="shortcode-preview",y.className="widefat",y.rows=3,y.readOnly=!0,y.style.marginTop="4px",a.appendChild(m),a.appendChild(document.createElement("br")),a.appendChild(y);const b=document.createElement("p"),x=document.createElement("button");x.id="copy-shortcode",x.type="button",x.className="button button-primary",x.textContent=d("copy","Copy");const C=document.createElement("button");C.id="close-shortcode",C.type="button",C.className="button",C.textContent=d("close","Close"),b.appendChild(x),b.append(" "),b.appendChild(C),a.appendChild(b),c.appendChild(a),document.body.appendChild(c);const f=()=>c.remove();setTimeout(()=>{c.addEventListener("click",e=>{e.target===c&&f()})},20),l.addEventListener("click",f),C.addEventListener("click",f);const E=()=>{const e=[t];for(const[t,n]of Object.entries(p))!0===n?e.push(`${t}="true"`):!1===n?!0===u[t]&&e.push(`${t}="false"`):""!==n&&e.push(`${t}="${String(n).replace(/"/g,"")}"`);y.value=`[${e.join(" ")}]`};a.querySelectorAll("[data-key]").forEach(e=>{const t=()=>{const t=e.getAttribute("data-key");p[t]="checkbox"===e.type?e.checked:e.value,E()};e.addEventListener("input",t),e.addEventListener("change",t)}),x.addEventListener("click",()=>{var t;(t=y.value,navigator.clipboard&&e.isSecureContext?navigator.clipboard.writeText(t):new Promise((e,n)=>{const o=document.createElement("textarea");o.value=t,o.setAttribute("readonly",""),o.style.position="fixed",o.style.opacity="0",document.body.appendChild(o),o.select();try{document.execCommand("copy")?e():n(new Error("copy failed"))}catch(e){n(e)}finally{o.remove()}})).then(()=>{const e=d("copy","Copy");x.textContent=d("copied","Copied!"),setTimeout(()=>{x.textContent=e},2e3)}).catch(()=>{y.focus(),y.select()})}),E()},e.renderShortcodeBuilderButton=t,e.renderShortcodeBuilderPanel=function({title:e,buttons:n}){const o=document.createElement("div");o.style.margin="16px 0",o.style.border="1px solid #ccd0d4",o.style.padding="12px 16px",o.style.borderRadius="4px",o.style.background="#f9f9f9";const d=document.createElement("h2");d.textContent=e,d.style.marginTop="0",d.style.fontSize="16px",d.style.marginBottom="12px",o.appendChild(d);const c=document.createElement("div");return c.style.display="flex",c.style.flexWrap="wrap",c.style.gap="10px",n.forEach(e=>{c.appendChild(t(e))}),o.appendChild(c),o}}(window);
+// === Init Shortcode Builder (admin) ===
+// v2.0.1 (đồng bộ với Init Review System 2.0.1):
+// - Đọc đúng object i18n được localize (InitRecentCommentsShortcodeBuilder) —
+//   trước đây file chỉ đọc InitShortcodeBuilder nên các nút Copy/Close và nhãn
+//   "Shortcode Preview" không bao giờ được dịch. Vẫn ưu tiên InitShortcodeBuilder
+//   nếu có (dùng chung trong Init Plugin Suite).
+// - Nút Copy hoạt động cả khi admin chạy trên HTTP (không có navigator.clipboard).
+// - Checkbox mặc định bật mà bị bỏ chọn sẽ sinh ra key="false" (trước đây bị
+//   bỏ qua, khiến shortcode vẫn dùng giá trị mặc định true).
+// - Label được gán bằng textContent thay vì innerHTML.
+(function (w) {
+    'use strict';
+
+    function getI18n() {
+        return (w.InitShortcodeBuilder && w.InitShortcodeBuilder.i18n)
+            || (w.InitRecentCommentsShortcodeBuilder && w.InitRecentCommentsShortcodeBuilder.i18n)
+            || {};
+    }
+
+    function renderShortcodeBuilderButton({ label, dashicon, onClick, className = '' }) {
+        const btn = document.createElement('button');
+        btn.className = `button ${className}`;
+        btn.type = 'button';
+        btn.style.display = 'inline-flex';
+        btn.style.alignItems = 'center';
+        btn.style.gap = '6px';
+        btn.style.marginRight = '10px';
+        btn.style.marginBottom = '10px';
+        btn.addEventListener('click', onClick);
+
+        if (dashicon) {
+            const icon = document.createElement('span');
+            icon.className = `dashicons dashicons-${dashicon}`;
+            icon.style.lineHeight = '1';
+            btn.appendChild(icon);
+        }
+
+        btn.appendChild(document.createTextNode(label || 'Build Shortcode'));
+        return btn;
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && w.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+        }
+
+        // Fallback cho môi trường không phải HTTPS.
+        return new Promise((resolve, reject) => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
+            } catch (e) {
+                reject(e);
+            } finally {
+                ta.remove();
+            }
+        });
+    }
+
+    w.initShortcodeBuilder = function ({ shortcode, config }) {
+        const i18n = getI18n();
+        const t = (key, fallback) => i18n[key] || fallback;
+
+        let modal = document.getElementById('init-shortcode-modal');
+        if (modal) modal.remove();
+
+        modal = document.createElement('div');
+        modal.id = 'init-shortcode-modal';
+        modal.style = `
+            position:fixed;top:0;left:0;width:100%;height:100%;
+            background:rgba(0,0,0,0.5);z-index:10000;
+            display:flex;align-items:center;justify-content:center;
+        `;
+
+        const content = document.createElement('div');
+        content.id = 'init-shortcode-content';
+        content.style = `
+            background:#fff;padding:20px;border-radius:4px;
+            max-width:600px;width:100%;position:relative;
+        `;
+
+        const closeTop = document.createElement('button');
+        closeTop.id = 'init-shortcode-close-top';
+        closeTop.type = 'button';
+        closeTop.setAttribute('aria-label', t('close', 'Close'));
+        closeTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-9-9m0 0L3 3m9 9 9-9m-9 9-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        closeTop.style = `
+            position:absolute;top:10px;right:10px;
+            border:none;background:none;font-size:20px;cursor:pointer;
+        `;
+        content.appendChild(closeTop);
+
+        const title = document.createElement('h2');
+        title.textContent = config.label;
+        title.style.marginTop = '0';
+        content.appendChild(title);
+
+        const table = document.createElement('table');
+        table.className = 'form-table';
+        const tbody = document.createElement('tbody');
+        const values = {};
+        const defaults = {};
+
+        for (const [key, attr] of Object.entries(config.attributes)) {
+            values[key] = attr.default || '';
+            defaults[key] = attr.default;
+
+            const tr = document.createElement('tr');
+            const th = document.createElement('th');
+            const td = document.createElement('td');
+
+            const label = document.createElement('label');
+            label.textContent = attr.label;
+            th.appendChild(label);
+
+            if (attr.type === 'select') {
+                const select = document.createElement('select');
+                select.className = 'regular-text';
+                select.setAttribute('data-key', key);
+                attr.options.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt;
+                    option.textContent = opt;
+                    if (opt === attr.default) option.selected = true;
+                    select.appendChild(option);
+                });
+                td.appendChild(select);
+            } else if (attr.type === 'checkbox') {
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.setAttribute('data-key', key);
+                if (attr.default) input.checked = true;
+                td.appendChild(input);
+                td.append(' ' + attr.label);
+            } else {
+                const input = document.createElement('input');
+                input.type = attr.type;
+                input.className = 'regular-text';
+                input.value = attr.default || '';
+                input.setAttribute('data-key', key);
+                td.appendChild(input);
+            }
+
+            tr.appendChild(th);
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        }
+
+        table.appendChild(tbody);
+        content.appendChild(table);
+
+        const previewLabel = document.createElement('label');
+        const previewStrong = document.createElement('strong');
+        previewStrong.textContent = `${t('shortcode_preview', 'Shortcode Preview')}:`;
+        previewLabel.appendChild(previewStrong);
+
+        const preview = document.createElement('textarea');
+        preview.id = 'shortcode-preview';
+        preview.className = 'widefat';
+        preview.rows = 3;
+        preview.readOnly = true;
+        preview.style.marginTop = '4px';
+        content.appendChild(previewLabel);
+        content.appendChild(document.createElement('br'));
+        content.appendChild(preview);
+
+        const actions = document.createElement('p');
+        const copyBtn = document.createElement('button');
+        copyBtn.id = 'copy-shortcode';
+        copyBtn.type = 'button';
+        copyBtn.className = 'button button-primary';
+        copyBtn.textContent = t('copy', 'Copy');
+
+        const closeBtn = document.createElement('button');
+        closeBtn.id = 'close-shortcode';
+        closeBtn.type = 'button';
+        closeBtn.className = 'button';
+        closeBtn.textContent = t('close', 'Close');
+
+        actions.appendChild(copyBtn);
+        actions.append(' ');
+        actions.appendChild(closeBtn);
+        content.appendChild(actions);
+        modal.appendChild(content);
+        document.body.appendChild(modal);
+
+        const close = () => modal.remove();
+
+        setTimeout(() => {
+            modal.addEventListener('click', e => {
+                if (e.target === modal) close();
+            });
+        }, 20);
+        closeTop.addEventListener('click', close);
+        closeBtn.addEventListener('click', close);
+
+        const updatePreview = () => {
+            const parts = [shortcode];
+            for (const [key, val] of Object.entries(values)) {
+                if (val === true) {
+                    parts.push(`${key}="true"`);
+                } else if (val === false) {
+                    // Chỉ cần ghi rõ "false" khi mặc định là bật.
+                    if (defaults[key] === true) parts.push(`${key}="false"`);
+                } else if (val !== '') {
+                    parts.push(`${key}="${String(val).replace(/"/g, '')}"`);
+                }
+            }
+            preview.value = `[${parts.join(' ')}]`;
+        };
+
+        content.querySelectorAll('[data-key]').forEach(el => {
+            const handler = () => {
+                const key = el.getAttribute('data-key');
+                values[key] = el.type === 'checkbox' ? el.checked : el.value;
+                updatePreview();
+            };
+            el.addEventListener('input', handler);
+            el.addEventListener('change', handler);
+        });
+
+        copyBtn.addEventListener('click', () => {
+            copyText(preview.value).then(() => {
+                const original = t('copy', 'Copy');
+                copyBtn.textContent = t('copied', 'Copied!');
+                setTimeout(() => { copyBtn.textContent = original; }, 2000);
+            }).catch(() => {
+                preview.focus();
+                preview.select();
+            });
+        });
+
+        updatePreview();
+    };
+
+    w.renderShortcodeBuilderButton = renderShortcodeBuilderButton;
+
+    w.renderShortcodeBuilderPanel = function ({ title, buttons }) {
+        const panel = document.createElement('div');
+        panel.style.margin = '16px 0';
+        panel.style.border = '1px solid #ccd0d4';
+        panel.style.padding = '12px 16px';
+        panel.style.borderRadius = '4px';
+        panel.style.background = '#f9f9f9';
+
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        heading.style.marginTop = '0';
+        heading.style.fontSize = '16px';
+        heading.style.marginBottom = '12px';
+        panel.appendChild(heading);
+
+        const wrap = document.createElement('div');
+        wrap.style.display = 'flex';
+        wrap.style.flexWrap = 'wrap';
+        wrap.style.gap = '10px';
+        buttons.forEach(cfg => {
+            wrap.appendChild(renderShortcodeBuilderButton(cfg));
+        });
+
+        panel.appendChild(wrap);
+        return panel;
+    };
+})(window);
